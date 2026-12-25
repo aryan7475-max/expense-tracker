@@ -54,6 +54,12 @@ const createApp = require('../server');
     await noSideScroll('empty dashboard');
     await page.screenshot({ path: 'test-results/empty.png' });
 
+    // Logging out straight after signup must show "Log in", not "Create account".
+    await page.click('#logout');
+    await see('See where your money goes.');
+    await signIn('Log in');
+    await see('No expenses in December 2026.');
+
     await add('1234.50', 'Food', '<img src=x onerror=alert(1)> lunch');
     await total('₹1,234.50');
     assert.equal(await page.locator('#list img').count(), 0, 'note must be shown as text');
@@ -80,7 +86,7 @@ const createApp = require('../server');
     assert.equal(await page.textContent('#topCategory'), '🏠 Rent');
     await noSideScroll('dashboard');
     await page.waitForTimeout(1500);
-    await page.screenshot({ path: 'test-results/dashboard.png', fullPage: true });
+    await page.screenshot({ path: 'test-results/dashboard.png' });
 
     await page.click('#prev');
     await see('No expenses in November 2026.');
