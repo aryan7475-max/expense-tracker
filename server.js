@@ -65,12 +65,9 @@ function createApp(db) {
     const { username, password, valid } = credentials(req.body);
     if (!valid) return fail(res, 400, 'Username: 3–30 letters, numbers, . _ -  Password: 8–72 characters');
     const hash = await bcrypt.hash(password, 12);
-    try {
-      startSession(res, db.createUser(username, hash), username);
-    } catch (err) {
-      if (err.code !== 'SQLITE_CONSTRAINT_UNIQUE') throw err;
-      fail(res, 409, 'That username is taken');
-    }
+    const id = db.createUser(username, hash);
+    if (!id) return fail(res, 409, 'That username is taken');
+    startSession(res, id, username);
   });
 
   app.post('/api/login', async (req, res) => {

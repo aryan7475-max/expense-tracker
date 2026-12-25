@@ -3,7 +3,7 @@
 Sign up, record daily expenses, and see where your money goes. Node.js, Express, SQLite, Chart.js. All free and served locally.
 
 ## Run it
-Needs Node.js 22 or newer.
+Needs Node.js 22.13 or newer (SQLite is built into Node).
 
 ```bash
 npm install

@@ -1,10 +1,9 @@
 // All database code lives here. Every expense query is scoped by user_id.
-const Database = require('better-sqlite3');
+const { DatabaseSync } = require('node:sqlite'); // built into Node, nothing to compile
 
 module.exports = function openDb(file) {
-  const db = new Database(file);
-  db.pragma('journal_mode = WAL');
-  db.pragma('foreign_keys = ON');
+  const db = new DatabaseSync(file);
+  db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
   db.exec(`
     CREATE TABLE IF NOT EXISTS users(
       id INTEGER PRIMARY KEY, username TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL);
@@ -20,7 +19,15 @@ module.exports = function openDb(file) {
   const cols = 'id, amount_paise AS amountPaise, category, date, note';
 
   return {
-    createUser: (name, hash) => sql('INSERT INTO users(username, password_hash) VALUES(?, ?)').run(name, hash).lastInsertRowid,
+    // Returns the new id, or null if the username is taken.
+    createUser(name, hash) {
+      try {
+        return sql('INSERT INTO users(username, password_hash) VALUES(?, ?)').run(name, hash).lastInsertRowid;
+      } catch (err) {
+        if (err.errcode === 2067) return null; // SQLITE_CONSTRAINT_UNIQUE
+        throw err;
+      }
+    },
     findUser: (name) => sql('SELECT * FROM users WHERE username = ?').get(name),
     createSession(tokenHash, userId, expires) {
       sql('DELETE FROM sessions WHERE expires_at < ?').run(Date.now());

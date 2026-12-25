@@ -10,7 +10,7 @@ let server, base;
 
 function start() {
   return new Promise((resolve, reject) => {
-    server = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], {
+    server = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', path.join(__dirname, '..', 'server.js')], {
       env: { ...process.env, PORT: '0', DB_FILE: path.join(dir, 'test.db') },
     });
     server.stderr.pipe(process.stderr);
