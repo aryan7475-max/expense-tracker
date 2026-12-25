@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#18124d">
+  <title>Kharcha – expense tracker</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💸</text></svg>">
+  <link rel="stylesheet" href="/vendor/font/700.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main id="auth" hidden>
+    <h1>Kharcha</h1>
+    <div class="rainbow"></div>
+    <p>See where your money goes.</p>
+    <form id="authForm">
+      <label>Username <input name="username" autocomplete="username" autocapitalize="none" required></label>
+      <label>Password (8 or more characters) <input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="error" role="alert"></p>
+      <button class="primary" id="authSubmit">Log in</button>
+      <button type="button" class="link" id="authToggle">New here? Create an account</button>
+    </form>
+  </main>
+
+  <main id="app" hidden>
+    <header>
+      <button class="icon" id="prev" aria-label="Previous month">‹</button>
+      <select id="month" aria-label="Month"></select>
+      <button class="icon" id="next" aria-label="Next month">›</button>
+      <button class="link" id="logout">Log out</button>
+    </header>
+    <p class="error" id="appError" role="alert"></p>
+    <section class="hero">
+      <p id="totalLabel"></p>
+      <strong id="monthTotal"></strong>
+      <div id="split"></div>
+      <dl>
+        <div><dt>Today</dt><dd id="todayTotal"></dd></div>
+        <div><dt>Top category</dt><dd id="topCategory"></dd></div>
+      </dl>
+    </section>
+    <div id="charts">
+      <section><h2>By category</h2><div class="chart"><canvas id="donut" aria-label="Spending by category" role="img"></canvas></div></section>
+      <section><h2>Day by day</h2><div class="chart"><canvas id="bars" aria-label="Spending per day" role="img"></canvas></div></section>
+    </div>
+    <section>
+      <h2>Expenses</h2>
+      <div id="filters" class="chips"></div>
+      <div id="list"></div>
+    </section>
+    <button class="primary" id="add">+ Add expense</button>
+  </main>
+
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <form id="expenseForm">
+      <h2 id="sheetTitle"></h2>
+      <label>Amount (₹) <input name="amount" inputmode="decimal" autocomplete="off" required></label>
+      <fieldset><legend>Category</legend><div id="pick" class="grid"></div></fieldset>
+      <label>Date <input name="date" type="date" required></label>
+      <label>Note (optional) <input name="note" maxlength="200"></label>
+      <p class="error" role="alert"></p>
+      <div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary">Save expense</button></div>
+    </form>
+  </dialog>
+
+  <script src="/vendor/chart/chart.umd.min.js"></script>
+  <script src="/categories.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
